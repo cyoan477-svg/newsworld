@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NEWSWORLD : votre journal d'actualité internationale.">
+<title>NEWSWORLD — Le monde en perspective</title>
+<style>
+:root{--red:#e32636;--dark:#101014;--ink:#191a20;--muted:#70727c;--bg:#f1f1f3;--white:#fff;--line:#e4e4e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.wrap{width:min(1200px,92%);margin:auto}.utility{background:#08080b;color:#c5c5cb;font-size:11px;padding:9px 0}.utility .wrap{display:flex;justify-content:space-between;gap:12px}
+header{background:var(--dark);color:white}.masthead{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.logo{font-size:clamp(29px,5vw,43px);font-weight:950;letter-spacing:-2px}.logo span{color:var(--red)}.slogan{font-size:10px;color:#aaa;letter-spacing:2px;text-transform:uppercase;margin-top:4px}.edition{border:1px solid #555;padding:9px 12px;font-size:10px;letter-spacing:1px}
+.nav{display:flex;gap:26px;overflow:auto;border-top:1px solid #303038;white-space:nowrap}.nav a{padding:15px 0;font-size:12px;font-weight:bold;text-transform:uppercase;color:#ddd}.nav a:hover{color:#ff6670}
+.breaking{background:var(--red);color:white;padding:11px 0;font-size:12px}.breaking strong{background:#111;padding:6px 9px;margin-right:10px;font-size:10px}
+main{padding:25px 0 50px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:29px 0 15px;border-bottom:2px solid var(--ink);padding-bottom:9px}.section-head h2{font-size:19px;text-transform:uppercase;margin:0}.section-head h2:before{content:"";display:inline-block;width:5px;height:20px;background:var(--red);margin-right:10px;vertical-align:-4px}.section-head small{font-size:11px;color:var(--muted)}
+.lead-layout{display:grid;grid-template-columns:1.75fr 1fr;gap:18px}.lead{min-height:405px;border-radius:5px;overflow:hidden;position:relative;display:flex;align-items:end;padding:30px;color:white;background:linear-gradient(0deg,rgba(0,0,0,.91),rgba(0,0,0,.03)),radial-gradient(circle at 72% 25%,#7f8994 0,#3a4555 28%,#171c26 65%,#8b202c 100%)}
+.lead:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 55%,#e3263628)}.lead-content{position:relative;z-index:1;max-width:700px}.tag{display:inline-block;background:var(--red);color:white;padding:6px 9px;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.7px;border-radius:2px}
+.lead h1{font-size:clamp(30px,4.5vw,49px);line-height:1.04;margin:14px 0}.lead p{color:#e0e0e0;line-height:1.55;max-width:650px}.meta{font-size:10px;color:#aaa}
+.top-stories{display:grid;gap:12px}.top-story{background:white;border-radius:5px;padding:17px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 9px #0000000c}.top-story h3{font-size:17px;line-height:1.25;margin:9px 0}.top-story p{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 8px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0;flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{border:1px solid #d4d4d9;background:white;border-radius:20px;padding:8px 13px;font-size:11px;font-weight:bold}.filters button.active,.filters button:hover{background:var(--red);border-color:var(--red);color:white}.search{display:flex;gap:7px}.search input{border:1px solid #d4d4d9;border-radius:3px;padding:9px 11px;min-width:min(240px,65vw);background:white}.search button{background:#17171c;color:white;border:0;padding:9px 13px;border-radius:3px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.news-card{background:white;border-radius:5px;overflow:hidden;box-shadow:0 2px 10px #0000000b;display:flex;flex-direction:column}.visual{height:155px;display:flex;align-items:center;justify-content:center;color:#ffffff66;font-size:25px;font-weight:900;letter-spacing:2px;background:linear-gradient(135deg,#28364b,#9b2936)}.v2{background:linear-gradient(135deg,#183d42,#17212b)}.v3{background:linear-gradient(135deg,#3e304a,#a45c31)}.v4{background:linear-gradient(135deg,#20452f,#171e23)}.v5{background:linear-gradient(135deg,#25395c,#8c2934)}.v6{background:linear-gradient(135deg,#4c2c2c,#191923)}.v7{background:linear-gradient(135deg,#34414c,#7b3434)}.v8{background:linear-gradient(135deg,#254b55,#27243c)}.v9{background:linear-gradient(135deg,#4c4530,#1e2633)}
+.card-body{padding:17px;display:flex;flex-direction:column;flex:1}.card-body h3{font-size:18px;line-height:1.23;margin:10px 0}.card-body p{font-size:12px;line-height:1.55;color:#686a73;margin:0 0 14px}.card-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.date{font-size:10px;color:#92939a}.read{font-size:11px;color:var(--red);font-weight:bold;text-transform:uppercase}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:22px}.brief-list{background:white;padding:6px 18px;border-radius:5px}.brief{padding:15px 0;border-bottom:1px solid var(--line)}.brief:last-child{border:0}.brief b{display:block;font-size:14px;margin:7px 0}.brief span{font-size:10px;color:var(--muted)}
+.sidebar-box{background:#17171d;color:white;padding:21px;border-radius:5px;margin-bottom:15px}.sidebar-box h3{margin:0 0 12px;text-transform:uppercase;font-size:15px}.sidebar-box p{font-size:12px;line-height:1.5;color:#bbb}.sidebar-box a{display:inline-block;background:var(--red);padding:10px 12px;font-size:11px;font-weight:bold;border-radius:3px}
+.newsletter{background:#111116;color:white;border-radius:5px;padding:25px;margin:30px 0;display:flex;justify-content:space-between;align-items:center;gap:18px}.newsletter h2{font-size:21px;margin:0 0 7px}.newsletter p{font-size:12px;color:#bbb;margin:0}.newsletter a{background:var(--red);padding:12px 15px;border-radius:3px;font-size:11px;font-weight:bold;white-space:nowrap}
+footer{background:#09090c;color:#aaa;padding:32px 0;font-size:11px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer strong{color:white;font-size:18px}footer a{margin-right:13px}.disclaimer{margin-top:20px;color:#777;line-height:1.5}
+.empty{display:none;background:white;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:800px){.lead-layout,.two-col{grid-template-columns:1fr}.top-stories{grid-template-columns:repeat(3,1fr)}.news-grid{grid-template-columns:repeat(2,1fr)}.lead{min-height:340px}}
+@media(max-width:520px){.wrap{width:92%}.utility .wrap span:last-child{display:none}.masthead{padding:17px 0}.edition{font-size:9px}.nav{gap:18px}.top-stories{grid-template-columns:1fr}.news-grid{grid-template-columns:1fr}.visual{height:175px}.lead{padding:21px;min-height:330px}.newsletter{align-items:flex-start;flex-direction:column}.section-head h2{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="utility"><div class="wrap"><span>LE JOURNAL INTERNATIONAL</span><span>INFORMER • COMPRENDRE • PARTAGER</span></div></div>
+<header><div class="wrap">
+  <div class="masthead"><div><a class="logo" href="#">NEWS<span>WORLD</span></a><div class="slogan">Le monde en perspective</div></div><div class="edition">ÉDITION INTERNATIONALE</div></div>
+  <nav class="nav"><a href="#accueil">Accueil</a><a href="#monde">Monde</a><a href="#afrique">Afrique</a><a href="#politique">Politique</a><a href="#economie">Économie</a><a href="#sport">Sport</a><a href="#tech">Technologie</a><a href="#culture">Culture</a></nav>
+</div></header>
+<div class="breaking"><div class="wrap"><strong>LE FIL INFO</strong> Retrouvez les grands sujets internationaux et suivez l'actualité avec recul.</div></div>
+<main class="wrap" id="accueil">
+  <div class="section-head"><h2>À la une</h2><small>LES SUJETS DU MOMENT</small></div>
+  <section class="lead-layout" id="monde">
+    <article class="lead"><div class="lead-content"><span class="tag">Dossier spécial · International</span><h1>Le monde en mouvement : les grands enjeux à comprendre</h1><p>Analyses, reportages et explications pour mieux comprendre les événements qui façonnent notre époque.</p><div class="meta">NEWSWORLD · DOSSIER DE PRÉSENTATION</div></div></article>
+    <div class="top-stories">
+      <article class="top-story"><span class="tag">Afrique</span><h3>Innovations et initiatives : un continent en mouvement</h3><p>Découvrez les projets et les acteurs qui font évoluer les sociétés africaines.</p><div class="meta">RUBRIQUE AFRIQUE</div></article>
+      <article class="top-story"><span class="tag">Économie</span><h3>Comprendre les tendances de l'économie mondiale</h3><p>Des explications accessibles sur les échanges, les entreprises et l'emploi.</p><div class="meta">RUBRIQUE ÉCONOMIE</div></article>
+      <article class="top-story"><span class="tag">Technologie</span><h3>Les nouvelles technologies et leurs impacts</h3><p>Numérique, sciences et intelligence artificielle au cœur du débat.</p><div class="meta">RUBRIQUE TECHNOLOGIE</div></article>
+    </div>
+  </section>
+
+  <div class="section-head"><h2>Derniers articles</h2><small>EXEMPLES DE MISE EN PAGE</small></div>
+  <div class="toolbar">
+    <div class="filters" aria-label="Filtrer les articles">
+      <button class="active" data-filter="Tous">Tout</button><button data-filter="Monde">Monde</button><button data-filter="Afrique">Afrique</button><button data-filter="Politique">Politique</button><button data-filter="Économie">Économie</button><button data-filter="Sport">Sport</button><button data-filter="Technologie">Tech</button><button data-filter="Culture">Culture</button>
+    </div>
+    <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Rechercher un sujet…" aria-label="Rechercher"><button>Rechercher</button></form>
+  </div>
+  <section class="news-grid" id="newsGrid">
+    <article class="news-card" data-category="Monde"><div class="visual">MONDE</div><div class="card-body"><span class="tag">Monde</span><h3>Les grands défis de la coopération internationale</h3><p>Un décryptage des enjeux mondiaux et de la manière dont les pays peuvent travailler ensemble.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Afrique" id="afrique"><div class="visual v2">AFRIQUE</div><div class="card-body"><span class="tag">Afrique</span><h3>Entrepreneuriat : des idées qui répondent aux besoins locaux</h3><p>Zoom sur l'innovation, les petites entreprises et les initiatives qui créent des opportunités.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Politique" id="politique"><div class="visual v3">POLITIQUE</div><div class="card-body"><span class="tag">Politique</span><h3>Institutions et citoyenneté : comprendre les décisions publiques</h3><p>Les repères essentiels pour suivre les débats politiques et leurs conséquences.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Économie" id="economie"><div class="visual v4">ÉCONOMIE</div><div class="card-body"><span class="tag">Économie</span><h3Commerce mondial : comment les échanges relient les pays</h3><p>Une introduction aux chaînes d'approvisionnement, aux marchés et au commerce international.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Sport" id="sport"><div class="visual v5">SPORT</div><div class="card-body"><span class="tag">Sport</span><h3>Le sport, un langage partagé partout dans le monde</h3><p>Compétitions, préparation, esprit d'équipe et influence du sport dans la société.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Technologie" id="tech"><div class="visual v6">TECH</div><div class="card-body"><span class="tag">Technologie</span><h3>Intelligence artificielle : comprendre les usages et les limites</h3><p>Des clés pour découvrir les possibilités, les risques et les questions éthiques du numérique.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Culture" id="culture"><div class="visual v7">CULTURE</div><div class="card-body"><span class="tag">Culture</span><h3>La culture rapproche les générations et les communautés</h3><p>Arts, musique, cinéma et patrimoine : des histoires qui circulent et inspirent.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Monde"><div class="visual v8">CLIMAT</div><div class="card-body"><span class="tag">Monde</span><h3>Environnement : les solutions locales face aux défis globaux</h3><p>Initiatives citoyennes, recherche et coopération autour des enjeux environnementaux.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <article class="news-card" data-category="Afrique"><div class="visual v9">SOCIÉTÉ</div><div class="card-body"><span class="tag">Afrique</span><h3>Éducation et formation : préparer les compétences de demain</h3><p>Des pistes pour réfléchir à l'accès au savoir et à l'avenir des jeunes.</p><div class="card-bottom"><span class="date">Article de démonstration</span><a class="read" href="#contact">Lire →</a></div></div></article>
+    <div class="empty" id="emptyState">Aucun article ne correspond à cette recherche.</div>
+  </section>
+
+  <div class="section-head"><h2>Le journal en bref</h2><small>À EXPLORER</small></div>
+  <section class="two-col">
+    <div class="brief-list">
+      <article class="brief"><span>MONDE · EXPLICATION</span><b>Comment vérifier une information avant de la partager ?</b><span>Comparer les sources, vérifier la date et retrouver l'origine d'une image.</span></article>
+      <article class="brief"><span>AFRIQUE · DOSSIER</span><b>Les villes africaines et les défis de demain</b><span>Mobilité, logement, services publics et qualité de vie.</span></article>
+      <article class="brief"><span>SCIENCES · DÉCOUVERTE</span><b>Pourquoi la recherche scientifique est-elle importante ?</b><span>Comprendre comment les découvertes se construisent et sont évaluées.</span></article>
+      <article class="brief"><span>SPORT · PORTRAIT</span><b>Les valeurs du sport au-delà des résultats</b><span>Discipline, respect, solidarité et esprit collectif.</span></article>
+    </div>
+    <aside>
+      <div class="sidebar-box"><h3>À propos de NEWSWORLD</h3><p>Un projet de journal numérique consacré à l'actualité internationale, africaine, au sport, à l'économie et à la technologie.</p><a href="mailto:contact@newsworld.example">Nous écrire</a></div>
+      <div class="sidebar-box"><h3>Notre engagement</h3><p>Présenter des informations sourcées, distinguer les faits des opinions et corriger les erreurs lorsqu'elles sont identifiées.</p></div>
+    </aside>
+  </section>
+  <section class="newsletter" id="contact"><div><h2>NEWSWORLD — Le monde en perspective</h2><p>Un journal à enrichir avec tes propres articles et des sources fiables.</p></div><a href="mailto:contact@newsworld.example?subject=Contact%20NEWSWORLD">Contacter la rédaction</a></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div><strong>NEWS<span style="color:#e32636">WORLD</span></strong><p>Le monde en perspective.</p></div><div><a href="#monde">Monde</a><a href="#afrique">Afrique</a><a href="#sport">Sport</a><a href="#tech">Technologie</a><a href="#contact">Contact</a></div></div><div class="disclaimer">Cette version est une maquette de site : les sujets et textes affichés sont des exemples éditoriaux, pas des nouvelles en direct. Avant publication, remplace-les par des articles vérifiés, ajoute les dates, les auteurs et les liens vers les sources. La recherche et les filtres fonctionnent dans cette page, mais aucun flux d'actualités automatique n'est connecté.</div><p>© 2026 NEWSWORLD — Projet personnel</p></div></footer>
+<script>
+const buttons=[...document.querySelectorAll('.filters button')], cards=[...document.querySelectorAll('.news-card')], input=document.getElementById('searchInput'), form=document.getElementById('searchForm'), empty=document.getElementById('emptyState');
+let active='Tous';
+function update(){const q=input.value.trim().toLocaleLowerCase('fr');let shown=0;cards.forEach(card=>{const category=card.dataset.category;const matchCategory=active==='Tous'||category===active;const matchText=card.innerText.toLocaleLowerCase('fr').includes(q);const visible=matchCategory&&matchText;card.style.display=visible?'flex':'none';if(visible)shown++;});empty.style.display=shown?'none':'block';}
+buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));update();}));
+form.addEventListener('submit',e=>{e.preventDefault();update();});input.addEventListener('input',update);
+</script>
+</body>
+</html>
